@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Goal Tracker</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    {% include 'base.html' %}
+    
+    <div class="container">
+        <h1>Dashboard</h1>
+        
+        <h2>Your Active Goals</h2>
+        <div class="goal-list">
+            {% for goal in goals %}
+                <div class="goal-item">
+                    <h3>{{ goal.title }}</h3>
+                    <p>{{ goal.description }}</p>
+                    <p>Target Date: {{ goal.target_date }}</p>
+                    <div class="progress">
+                        <div class="progress-bar" style="width: {{ goal.progress_percentage }}%;">
+                            {{ goal.progress_percentage }}%
+                        </div>
+                    </div>
+                    <a href="{% url 'goal_detail' goal.id %}">View Details</a>
+                </div>
+            {% empty %}
+                <p>No active goals. Start by creating a new goal!</p>
+            {% endfor %}
+        </div>
+
+        <h2>Your Achievements</h2>
+        <div class="badges">
+            {% for badge in badges %}
+                <div class="badge-item">
+                    <img src="{{ badge.icon }}" alt="{{ badge.name }} Badge">
+                    <p>{{ badge.name }}</p>
+                    <p>{{ badge.description }}</p>
+                </div>
+            {% empty %}
+                <p>No badges earned yet. Keep working towards your goals!</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script src="{% static 'js/scripts.js' %}"></script>
+</body>
+</html>

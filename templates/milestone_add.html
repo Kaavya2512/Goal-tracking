@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Milestone</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    {% include 'base.html' %}
+    <div class="container">
+        <h1>Add Milestone to Goal: {{ goal.title }}</h1>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="milestone_title">Milestone Title</label>
+                <input type="text" class="form-control" id="milestone_title" name="milestone_title" required>
+            </div>
+            <div class="form-group">
+                <label for="due_date">Due Date</label>
+                <input type="date" class="form-control" id="due_date" name="due_date" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Milestone</button>
+        </form>
+        <a href="{% url 'goal_detail' goal.id %}" class="btn btn-secondary">Back to Goal</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ goal.title }}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    {% include 'base.html' %}
+    
+    <div class="container">
+        <h1>{{ goal.title }}</h1>
+        <p>{{ goal.description }}</p>
+        <p>Target Date: {{ goal.target_date }}</p>
+        <p>Status: {{ goal.status }}</p>
+        <div>
+            <h3>Progress: {{ goal.progress_percentage }}%</h3>
+            <div class="progress">
+                <div class="progress-bar" style="width: {{ goal.progress_percentage }}%;"></div>
+            </div>
+        </div>
+
+        <h2>Milestones</h2>
+        <ul>
+            {% for milestone in goal.milestones.all %}
+                <li>
+                    {{ milestone.title }} - Due: {{ milestone.due_date }} 
+                    {% if milestone.completed %}
+                        <span class="badge badge-success">Completed</span>
+                    {% else %}
+                        <a href="{% url 'complete_milestone' goal.id milestone.id %}">Mark as Complete</a>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+
+        <a href="{% url 'add_milestone' goal.id %}">Add Milestone</a>
+        <a href="{% url 'goals' %}">Back to Goals</a>
+    </div>
+</body>
+</html>

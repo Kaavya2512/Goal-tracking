@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achievements</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    {% include 'base.html' %}
+    <div class="container">
+        <h1>Your Achievements</h1>
+        <div class="badges">
+            {% for badge in user.badges.all %}
+                <div class="badge">
+                    <img src="{{ badge.icon.url }}" alt="{{ badge.name }} icon">
+                    <h3>{{ badge.name }}</h3>
+                    <p>{{ badge.description }}</p>
+                </div>
+            {% empty %}
+                <p>You have not earned any badges yet.</p>
+            {% endfor %}
+        </div>
+        <a href="{% url 'dashboard' %}" class="btn btn-primary">Back to Dashboard</a>
+    </div>
+</body>
+</html>
